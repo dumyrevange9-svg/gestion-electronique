@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<div class="p-5 mb-4 bg-light rounded-3">
+
+<div class="container-fluid py-5">
+
+<h1 class="display-5 fw-bold">
+Bienvenue sur Gestion Electronique
+</h1>
+
+<p class="col-md-8 fs-5">
+Cette application vous permet de gérer facilement tous vos appareils électroniques :
+ordinateurs, téléphones, tablettes, télévisions et bien plus encore.
+</p>
+
+<a href="{% url 'appareil_list' %}" class="btn btn-primary btn-lg">
+Voir les appareils
+</a>
+
+</div>
+</div>
+
+
+<!-- IMAGE BACKGROUND -->
+<div class="home-image d-flex align-items-center justify-content-center">
+
+<div class="text-center text-white">
+
+<h2 class="fw-bold">Technologie & Innovation</h2>
+
+<p>Découvrez nos appareils électroniques modernes</p>
+
+<a href="{% url 'appareil_list' %}" class="btn btn-light btn-lg">
+Explorer
+</a>
+
+</div>
+
+</div>
+
+
+<a href="{% url 'appareil_list' %}" class="btn btn-primary btn-lg">
+Voir les appareils
+</a>
+
+
+
+
+<!-- SECTION SERVICES -->
+
+<div class="row text-center mb-5">
+
+<div class="col-md-4">
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<h5 class="card-title">Gestion simple</h5>
+
+<p class="card-text">
+Ajoutez, modifiez et supprimez des appareils électroniques
+facilement avec une interface claire et intuitive.
+</p>
+
+</div>
+</div>
+
+</div>
+
+
+<div class="col-md-4">
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<h5 class="card-title">Sécurité</h5>
+
+<p class="card-text">
+Les actions sensibles sont protégées.
+Seul l'administrateur peut ajouter, modifier ou supprimer.
+</p>
+
+</div>
+</div>
+
+</div>
+
+
+<div class="col-md-4">
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<h5 class="card-title">Interface moderne</h5>
+
+<p class="card-text">
+Interface responsive construite avec Bootstrap
+fonctionnant parfaitement sur mobile et ordinateur.
+</p>
+
+</div>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- SECTION STATISTIQUES -->
+
+<div class="row text-center mb-5">
+
+<div class="col-md-3">
+<h2 class="text-primary">100+</h2>
+<p>Appareils enregistrés</p>
+</div>
+
+<div class="col-md-3">
+<h2 class="text-success">50+</h2>
+<p>Utilisateurs actifs</p>
+</div>
+
+<div class="col-md-3">
+<h2 class="text-warning">10+</h2>
+<p>Marques différentes</p>
+</div>
+
+<div class="col-md-3">
+<h2 class="text-danger">24/7</h2>
+<p>Support technique</p>
+</div>
+
+</div>
+
+
+<!-- SECTION INFO -->
+
+<div class="row mb-5">
+
+<div class="col-md-6">
+
+<h3>A propos de la plateforme</h3>
+
+<p>
+Gestion Electronique est une application web développée
+avec Django permettant la gestion complète des appareils
+électroniques dans une entreprise ou un magasin.
+</p>
+
+<p>
+Les administrateurs peuvent gérer les appareils tandis que
+les utilisateurs peuvent consulter les informations.
+</p>
+
+</div>
+
+
+<div class="col-md-6">
+
+<img src="https://images.unsplash.com/photo-1518770660439-4636190af475"
+class="img-fluid rounded shadow">
+
+</div>
+
+</div>
+
+
+{% endblock %}

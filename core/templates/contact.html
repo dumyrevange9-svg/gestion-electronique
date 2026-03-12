@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+<h2 class="mb-4">Contactez-nous</h2>
+
+{% if messages %}
+{% for message in messages %}
+<div class="alert alert-success">
+{{ message }}
+</div>
+{% endfor %}
+{% endif %}
+
+<div class="row">
+
+<div class="col-md-6">
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="mb-3">
+<label class="form-label">Nom</label>
+<input type="text" name="nom" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Email</label>
+<input type="email" name="email" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Message</label>
+<textarea name="message" class="form-control" rows="5" required></textarea>
+</div>
+
+<button class="btn btn-primary">
+Envoyer
+</button>
+
+</form>
+
+</div>
+
+<div class="col-md-6">
+
+<h5>Informations de contact</h5>
+
+<p>Email : support@electronique.com</p>
+<p>Téléphone : +509 0000 0000</p>
+<p>Adresse : Port-au-Prince, Haiti</p>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

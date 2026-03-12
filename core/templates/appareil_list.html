@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Liste des Appareils{% endblock %}
+{% block content %}
+<h2>Liste des Appareils</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Marque</th>
+            <th>Prix</th>
+            <th>Propriétaire</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for appareil in appareils %}
+        <tr>
+            <td>{{ appareil.nom }}</td>
+            <td>{{ appareil.marque }}</td>
+            <td>{{ appareil.prix }} €</td>
+            <td>{{ appareil.proprietaire.username }}</td>
+            <td>
+                <a class="btn btn-primary btn-sm" href="{% url 'appareil_detail' appareil.pk %}">Voir</a>
+                {% if user.is_superuser %}
+                <a class="btn btn-warning btn-sm" href="{% url 'appareil_update' appareil.pk %}">Modifier</a>
+                <a class="btn btn-danger btn-sm" href="{% url 'appareil_delete' appareil.pk %}">Supprimer</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

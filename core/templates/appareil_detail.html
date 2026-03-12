@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Détails de l'Appareil{% endblock %}
+{% block content %}
+<h2>{{ appareil.nom }} - {{ appareil.marque }}</h2>
+<p><strong>Description:</strong> {{ appareil.description }}</p>
+<p><strong>Prix:</strong> {{ appareil.prix }} €</p>
+<p><strong>Propriétaire:</strong> {{ appareil.proprietaire.username }}</p>
+<a href="{% url 'appareil_list' %}" class="btn btn-secondary">Retour</a>
+{% endblock %}

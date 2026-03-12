@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Profil{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+<h2 class="mb-4">Profil utilisateur</h2>
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<p><strong>Nom d'utilisateur :</strong> {{ user.username }}</p>
+
+<p><strong>Email :</strong> {{ user.email }}</p>
+
+<p><strong>Statut :</strong>
+{% if user.is_superuser %}
+Administrateur
+{% else %}
+Utilisateur
+{% endif %}
+</p>
+
+<p><strong>Date d'inscription :</strong> {{ user.date_joined }}</p>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

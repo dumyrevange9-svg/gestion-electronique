@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Formulaire Appareil{% endblock %}
+{% block content %}
+<h2>Ajouter / Modifier un Appareil</h2>
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Enregistrer</button>
+    <a href="{% url 'appareil_list' %}" class="btn btn-secondary">Annuler</a>
+</form>
+{% endblock %}
