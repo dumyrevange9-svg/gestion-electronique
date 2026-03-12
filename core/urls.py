@@ -16,4 +16,7 @@ urlpatterns = [
     path('about/', views.about, name='about'),
     path('contact/', views.contact, name='contact'),
     path('profile/', views.profile, name='profile'),
+
+    path('commander/<int:pk>/', views.commander_appareil, name='commander_appareil'),
+    path('mes-commandes/', views.mes_commandes, name='mes_commandes'),
 ]

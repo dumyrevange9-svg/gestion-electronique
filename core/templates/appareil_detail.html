@@ -5,5 +5,6 @@
 <p><strong>Description:</strong> {{ appareil.description }}</p>
 <p><strong>Prix:</strong> {{ appareil.prix }} €</p>
 <p><strong>Propriétaire:</strong> {{ appareil.proprietaire.username }}</p>
+
 <a href="{% url 'appareil_list' %}" class="btn btn-secondary">Retour</a>
 {% endblock %}

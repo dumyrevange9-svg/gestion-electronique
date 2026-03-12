@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Mes commandes{% endblock %}
+
+{% block content %}
+
+<h2>Mes commandes</h2>
+
+<table class="table">
+
+<thead>
+
+<tr>
+<th>Appareil</th>
+<th>Date</th>
+<th>Telephone</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for commande in commandes %}
+
+<tr>
+
+<td>{{ commande.appareil.nom }}</td>
+
+<td>{{ commande.date_commande }}</td>
+
+<td>{{ commande.telephone }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% endblock %}

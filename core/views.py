@@ -106,3 +106,45 @@ def contact(request):
         messages.success(request, "Votre message a été envoyé avec succès!")
 
     return render(request, 'contact.html')
+
+
+from .models import Commande
+from .forms import CommandeForm
+from django.contrib.auth.decorators import login_required
+
+
+@login_required
+def commander_appareil(request, pk):
+
+    appareil = get_object_or_404(Appareil, pk=pk)
+
+    if request.method == 'POST':
+        form = CommandeForm(request.POST)
+
+        if form.is_valid():
+
+            commande = form.save(commit=False)
+            commande.utilisateur = request.user
+            commande.appareil = appareil
+            commande.save()
+
+            return redirect('mes_commandes')
+
+    else:
+        form = CommandeForm()
+
+    return render(request, 'commander.html', {
+        'form': form,
+        'appareil': appareil
+    })
+
+
+
+@login_required
+def mes_commandes(request):
+
+    commandes = Commande.objects.filter(utilisateur=request.user)
+
+    return render(request, 'mes_commandes.html', {
+        'commandes': commandes
+    })

@@ -1,7 +1,15 @@
 from django import forms
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from .models import Appareil
+from .models import Commande
 
+class CommandeForm(forms.ModelForm):
+
+    class Meta:
+        model = Commande
+        fields = ['nom_client', 'adresse', 'telephone']
+
+        
 class AppareilForm(forms.ModelForm):
     class Meta:
         model = Appareil

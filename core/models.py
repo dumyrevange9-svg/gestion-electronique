@@ -15,3 +15,20 @@ class Appareil(models.Model):
 
     def get_absolute_url(self):
         return reverse('appareil_detail', kwargs={'pk': self.pk})
+
+
+
+
+class Commande(models.Model):
+
+    utilisateur = models.ForeignKey(User, on_delete=models.CASCADE)
+    appareil = models.ForeignKey('Appareil', on_delete=models.CASCADE)
+
+    nom_client = models.CharField(max_length=100)
+    adresse = models.CharField(max_length=200)
+    telephone = models.CharField(max_length=20)
+
+    date_commande = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Commande {self.id} - {self.appareil.nom}"
